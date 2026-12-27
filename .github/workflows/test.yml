@@ -1,0 +1,32 @@
+name: Test Skills Sync cask
+
+on:
+  push:
+    branches: [main]
+    paths: ["Casks/**", ".github/workflows/test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install, verify and uninstall on Apple silicon
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_ANALYTICS: "1"
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          brew install --cask owayo/skills-sync/skills-sync
+          app="/Applications/Skills Sync.app"
+          binary="$app/Contents/MacOS/skills-sync"
+          test "$(lipo -archs "$binary")" = arm64
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = dev.skills-sync.desktop
+          codesign --verify --strict "$app"
+          SKILLS_SYNC_HOME="$RUNNER_TEMP/test-home" "$binary" --login
+          brew uninstall --cask owayo/skills-sync/skills-sync
+          test ! -e "$app"
