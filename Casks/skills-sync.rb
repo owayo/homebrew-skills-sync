@@ -1,6 +1,6 @@
 cask "skills-sync" do
-  version "26.12.110"
-  sha256 "c95fbd9cfcc51862f9517ebb05405c8d180db7f096290c53b52360435a34d68c"
+  version "26.12.111"
+  sha256 "545619a97a27ab0657d110b6f62f5489fc0f0add3376929cd03d96cad71c74ef"
 
   url "https://github.com/owayo/skills-sync/releases/download/v#{version}/skills-sync-#{version}-aarch64-apple-darwin.tar.gz"
   name "Skills Sync"
